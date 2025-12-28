@@ -23,14 +23,14 @@ namespace EcommerceInventoryApp
 
         private void btnProducts_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Products form - Coming soon!", "Info",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ProductsForm productsForm = new ProductsForm();
+            productsForm.ShowDialog();
         }
 
         private void btnOrders_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Orders form - Coming soon!", "Info",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            OrdersForm ordersForm = new OrdersForm();
+            ordersForm.Show();
         }
 
         private void btnSuppliers_Click(object sender, EventArgs e)
@@ -51,6 +51,28 @@ namespace EcommerceInventoryApp
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-    
+        private void btnOrders_Click_1(object sender, EventArgs e)
+        {
+            OrdersForm ordersForm = new OrdersForm();
+            ordersForm.Show();
+        }
+
+        private void btnSuppliers_Click_1(object sender, EventArgs e)
+        {
+            SuppliersForm suppliersForm = new SuppliersForm();
+            suppliersForm.ShowDialog();
+        }
+
+        private void btnWarehouses_Click_1(object sender, EventArgs e)
+        {
+            WarehousesForm warehousesForm = new WarehousesForm();
+            warehousesForm.ShowDialog();
+        }
+
+        private void btnUsers_Click_1(object sender, EventArgs e)
+        {
+            UsersForm usersForm = new UsersForm();
+            usersForm.ShowDialog();
+        }
     }
 }

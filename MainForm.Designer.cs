@@ -69,6 +69,7 @@
             btnProducts.TabIndex = 2;
             btnProducts.Text = "Products";
             btnProducts.UseVisualStyleBackColor = false;
+            btnProducts.Click += btnProducts_Click;
             // 
             // btnOrders
             // 
@@ -79,6 +80,7 @@
             btnOrders.TabIndex = 3;
             btnOrders.Text = "Orders";
             btnOrders.UseVisualStyleBackColor = false;
+            btnOrders.Click += btnOrders_Click_1;
             // 
             // btnSuppliers
             // 
@@ -89,6 +91,7 @@
             btnSuppliers.TabIndex = 4;
             btnSuppliers.Text = "Suppliers";
             btnSuppliers.UseVisualStyleBackColor = false;
+            btnSuppliers.Click += btnSuppliers_Click_1;
             // 
             // btnWarehouses
             // 
@@ -99,6 +102,7 @@
             btnWarehouses.TabIndex = 5;
             btnWarehouses.Text = "Warehouses";
             btnWarehouses.UseVisualStyleBackColor = false;
+            btnWarehouses.Click += btnWarehouses_Click_1;
             // 
             // btnUsers
             // 
@@ -109,12 +113,13 @@
             btnUsers.TabIndex = 6;
             btnUsers.Text = "Users";
             btnUsers.UseVisualStyleBackColor = false;
+            btnUsers.Click += btnUsers_Click_1;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1358, 665);
+            ClientSize = new Size(1221, 665);
             Controls.Add(btnUsers);
             Controls.Add(btnWarehouses);
             Controls.Add(btnSuppliers);

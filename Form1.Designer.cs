@@ -66,7 +66,7 @@
             dgvCustomers.Location = new Point(896, 197);
             dgvCustomers.Name = "dgvCustomers";
             dgvCustomers.RowHeadersWidth = 82;
-            dgvCustomers.Size = new Size(480, 300);
+            dgvCustomers.Size = new Size(494, 356);
             dgvCustomers.TabIndex = 1;
             dgvCustomers.CellClick += dgvCustomers_CellClick;
             dgvCustomers.CellContentClick += dgvCustomers_CellContentClick;
@@ -109,7 +109,7 @@
             // 
             // btnAddCustomer
             // 
-            btnAddCustomer.Location = new Point(246, 138);
+            btnAddCustomer.Location = new Point(348, 148);
             btnAddCustomer.Name = "btnAddCustomer";
             btnAddCustomer.Size = new Size(200, 46);
             btnAddCustomer.TabIndex = 9;
@@ -119,7 +119,7 @@
             // 
             // btnUpdateCustomer
             // 
-            btnUpdateCustomer.Location = new Point(246, 190);
+            btnUpdateCustomer.Location = new Point(348, 225);
             btnUpdateCustomer.Name = "btnUpdateCustomer";
             btnUpdateCustomer.Size = new Size(200, 46);
             btnUpdateCustomer.TabIndex = 10;
@@ -129,7 +129,7 @@
             // 
             // btnDeleteCustomer
             // 
-            btnDeleteCustomer.Location = new Point(246, 242);
+            btnDeleteCustomer.Location = new Point(348, 302);
             btnDeleteCustomer.Name = "btnDeleteCustomer";
             btnDeleteCustomer.Size = new Size(200, 46);
             btnDeleteCustomer.TabIndex = 11;
@@ -186,7 +186,7 @@
             // 
             // btnView
             // 
-            btnView.Location = new Point(246, 294);
+            btnView.Location = new Point(348, 375);
             btnView.Name = "btnView";
             btnView.Size = new Size(200, 46);
             btnView.TabIndex = 17;
