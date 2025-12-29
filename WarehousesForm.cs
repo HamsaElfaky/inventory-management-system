@@ -11,7 +11,7 @@ namespace EcommerceInventoryApp
 {
     public partial class WarehousesForm : Form
     {
-        private string connectionString = "server=127.0.0.1;port=3306;uid=root;pwd=1234;database=ecommerce_inventory;";
+        // ❌ DELETED connectionString
 
         public WarehousesForm()
         {
@@ -36,9 +36,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"SELECT WarehouseID, Name, Location, Capacity, ContactNum 
                                     FROM Warehouse 
                                     WHERE Name LIKE @search OR Location LIKE @search
@@ -113,9 +115,11 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"INSERT INTO Warehouse (Name, Location, Capacity, ContactNum) 
                                     VALUES (@name, @location, @capacity, @contactNum)";
 
@@ -166,9 +170,11 @@ namespace EcommerceInventoryApp
             {
                 int warehouseId = Convert.ToInt32(dgvWarehouses.SelectedRows[0].Cells["WarehouseID"].Value);
 
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"UPDATE Warehouse 
                                     SET Name = @name, Location = @location, 
                                         Capacity = @capacity, ContactNum = @contactNum 
@@ -216,9 +222,11 @@ namespace EcommerceInventoryApp
                 {
                     int warehouseId = Convert.ToInt32(dgvWarehouses.SelectedRows[0].Cells["WarehouseID"].Value);
 
-                    using (MySqlConnection conn = new MySqlConnection(connectionString))
+                    // ✅ CHANGED
+                    using (MySqlConnection conn = DbHelper.GetConnection())
                     {
-                        conn.Open();
+                        // conn.Open(); <-- REMOVED
+
                         string query = "DELETE FROM Warehouse WHERE WarehouseID = @id";
                         MySqlCommand cmd = new MySqlCommand(query, conn);
                         cmd.Parameters.AddWithValue("@id", warehouseId);

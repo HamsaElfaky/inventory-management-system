@@ -11,8 +11,7 @@ namespace EcommerceInventoryApp
 {
     public partial class ProductsForm : Form
     {
-        private string connectionString =
-            "server=127.0.0.1;port=3306;uid=root;pwd=1234;database=ecommerce_inventory;";
+        // ❌ DELETED connectionString
 
         public ProductsForm()
         {
@@ -36,9 +35,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = "SELECT CategoryID, Name FROM Category ORDER BY Name";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
@@ -64,9 +65,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = "SELECT SupplierID, Name FROM Supplier ORDER BY Name";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
@@ -92,9 +95,10 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"SELECT P.ProductID, P.Name AS ProductName, P.Description, 
                                     P.SKU, P.Price, P.IsActive,
@@ -145,9 +149,10 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"INSERT INTO Product
                                     (Name, Description, SKU, Price, IsActive, CategoryID, SupplierID)
@@ -207,9 +212,10 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"UPDATE Product
                                     SET Name = @Name,
@@ -269,9 +275,10 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = "DELETE FROM Product WHERE ProductID = @ProductID";
 
@@ -366,9 +373,10 @@ Description:
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"SELECT P.ProductID, P.Name AS ProductName, P.Description, 
                                     P.SKU, P.Price, P.IsActive,

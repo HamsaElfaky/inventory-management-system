@@ -11,7 +11,7 @@ namespace EcommerceInventoryApp
 {
     public partial class SuppliersForm : Form
     {
-        private string connectionString = "server=127.0.0.1;port=3306;uid=root;pwd=1234;database=ecommerce_inventory;";
+        // ❌ DELETED connectionString
 
         public SuppliersForm()
         {
@@ -36,9 +36,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"SELECT SupplierID, Name, Phone, Email, Address, ContactName 
                                     FROM Supplier 
                                     WHERE Name LIKE @search OR Phone LIKE @search OR Email LIKE @search
@@ -102,9 +104,11 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"INSERT INTO Supplier (Name, Phone, Email, Address, ContactName) 
                                     VALUES (@name, @phone, @email, @address, @contactName)";
 
@@ -149,9 +153,11 @@ namespace EcommerceInventoryApp
             {
                 int supplierId = Convert.ToInt32(dgvSuppliers.SelectedRows[0].Cells["SupplierID"].Value);
 
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"UPDATE Supplier 
                                     SET Name = @name, Phone = @phone, Email = @email, 
                                         Address = @address, ContactName = @contactName 
@@ -200,9 +206,11 @@ namespace EcommerceInventoryApp
                 {
                     int supplierId = Convert.ToInt32(dgvSuppliers.SelectedRows[0].Cells["SupplierID"].Value);
 
-                    using (MySqlConnection conn = new MySqlConnection(connectionString))
+                    // ✅ CHANGED
+                    using (MySqlConnection conn = DbHelper.GetConnection())
                     {
-                        conn.Open();
+                        // conn.Open(); <-- REMOVED
+
                         string query = "DELETE FROM Supplier WHERE SupplierID = @id";
                         MySqlCommand cmd = new MySqlCommand(query, conn);
                         cmd.Parameters.AddWithValue("@id", supplierId);

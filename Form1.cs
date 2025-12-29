@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
@@ -6,8 +6,7 @@ namespace EcommerceInventoryApp
 {
     public partial class Form1 : Form
     {
-        private string connectionString =
-            "server=127.0.0.1;port=3306;uid=root;pwd=1234;database=ecommerce_inventory;";
+        // ❌ DELETED connectionString
 
         public Form1()
         {
@@ -18,9 +17,10 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
                     MessageBox.Show("Connection successful!", "MySQL Test",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -36,9 +36,10 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"SELECT CustomerID, CustomerName, Emai, Address, Phone, Text
                                      FROM Customer";
@@ -81,9 +82,10 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"INSERT INTO Customer
                              (CustomerName, Emai, Address, Phone, Text)
@@ -125,9 +127,10 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"SELECT CustomerID, CustomerName, Emai, Address, Phone, Text
                             FROM Customer
@@ -182,9 +185,10 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"DELETE FROM Customer
                              WHERE CustomerID = @Id;";
@@ -248,9 +252,10 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
 
                     string query = @"UPDATE Customer
                              SET CustomerName = @Name,

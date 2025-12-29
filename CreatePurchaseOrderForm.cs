@@ -11,7 +11,7 @@ namespace EcommerceInventoryApp
 {
     public partial class CreatePurchaseOrderForm : Form
     {
-        private string connectionString = "server=127.0.0.1;port=3306;uid=root;pwd=1234;database=ecommerce_inventory;";
+        // ❌ DELETED connectionString
         private DataTable orderItemsTable;
         private decimal totalAmount = 0;
 
@@ -54,9 +54,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = "SELECT SupplierID, Name FROM Supplier ORDER BY Name";
                     MySqlDataAdapter adapter = new MySqlDataAdapter(query, conn);
                     DataTable dt = new DataTable();
@@ -78,9 +80,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = "SELECT WarehouseID, Name FROM Warehouse ORDER BY Name";
                     MySqlDataAdapter adapter = new MySqlDataAdapter(query, conn);
                     DataTable dt = new DataTable();
@@ -102,9 +106,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = "SELECT ProductID, Name, Price FROM Product ORDER BY Name";
                     MySqlDataAdapter adapter = new MySqlDataAdapter(query, conn);
                     DataTable dt = new DataTable();
@@ -208,9 +214,11 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     MySqlTransaction transaction = conn.BeginTransaction();
 
                     try

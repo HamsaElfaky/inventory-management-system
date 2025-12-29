@@ -11,7 +11,7 @@ namespace EcommerceInventoryApp
 {
     public partial class UsersForm : Form
     {
-        private string connectionString = "server=127.0.0.1;port=3306;uid=root;pwd=1234;database=ecommerce_inventory;";
+        // ❌ DELETED: private string connectionString = "server=...";
 
         public UsersForm()
         {
@@ -49,9 +49,11 @@ namespace EcommerceInventoryApp
         {
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED: Use DbHelper instead of new MySqlConnection(...)
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED (DbHelper opens it automatically)
+
                     string query = @"SELECT UserID, Username, Password, Email, PhoneNum, Role 
                                     FROM User 
                                     WHERE Username LIKE @search OR Email LIKE @search OR Role LIKE @search
@@ -136,9 +138,11 @@ namespace EcommerceInventoryApp
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"INSERT INTO User (Username, Password, Email, PhoneNum, Role) 
                                     VALUES (@username, @password, @email, @phoneNum, @role)";
 
@@ -185,9 +189,11 @@ namespace EcommerceInventoryApp
                 {
                     int userId = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells["UserID"].Value);
 
-                    using (MySqlConnection conn = new MySqlConnection(connectionString))
+                    // ✅ CHANGED
+                    using (MySqlConnection conn = DbHelper.GetConnection())
                     {
-                        conn.Open();
+                        // conn.Open(); <-- REMOVED
+
                         string query = "DELETE FROM User WHERE UserID = @id";
                         MySqlCommand cmd = new MySqlCommand(query, conn);
                         cmd.Parameters.AddWithValue("@id", userId);
@@ -241,9 +247,11 @@ namespace EcommerceInventoryApp
             {
                 int userId = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells["UserID"].Value);
 
-                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                // ✅ CHANGED
+                using (MySqlConnection conn = DbHelper.GetConnection())
                 {
-                    conn.Open();
+                    // conn.Open(); <-- REMOVED
+
                     string query = @"UPDATE User 
                                     SET Username = @username, Password = @password, Email = @email, 
                                         PhoneNum = @phoneNum, Role = @role 
